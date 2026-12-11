@@ -14,4 +14,4 @@ echo "Upgrade pip"
 pip install --upgrade pip
 
 echo "Give execution rights to the scripts"
-chmod +x sync_audio_video.sh
+chmod +x synch_audio_video.sh
