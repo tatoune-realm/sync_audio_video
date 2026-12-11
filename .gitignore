@@ -6,3 +6,5 @@ media/*
 !input/.gitkeep
 
 .DS_Store
+
+logs/*
