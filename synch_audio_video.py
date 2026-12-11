@@ -5,7 +5,7 @@ from pathlib import Path
 from scipy.signal import correlate, correlation_lags
 
 BASE_DIR = Path(__file__).parent
-INPUT_DIR = BASE_DIR / "input"
+INPUT_DIR = BASE_DIR / "media"
 OUTPUT_PATH = INPUT_DIR / "video_sync.mov"
 VIDEO_DELAY_SECONDS = 0.2
 
