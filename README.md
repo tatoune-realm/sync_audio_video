@@ -4,29 +4,6 @@ This project synchronizes an external WAV recording with the audio in a MOV
 video. It detects the time offset between the two audio tracks and exports a
 new MOV file with the original video and synchronized audio.
 
-## Requirements
-
-- Python 3
-- FFmpeg available on your `PATH`
-- The Python packages listed in `requirements.txt`
-
-## Setup
-
-Install FFmpeg if it is not already available, then create a virtual environment
-and install the Python dependencies:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-On Windows, activate the environment with:
-
-```powershell
-venv\Scripts\Activate.ps1
-```
-
 ## Input files
 
 Place exactly one source `.mov` file and one `.wav` file in the `media/`
@@ -58,3 +35,22 @@ can run the script again with the same source files.
 
 The script reports the detected offset. It raises an error if the input
 directory is missing or does not contain exactly one source MOV and one WAV.
+
+---
+
+## Requirements
+
+- Python 3
+- FFmpeg available on your `PATH`
+- The Python packages listed in `requirements.txt`
+
+## Setup
+
+Install FFmpeg if it is not already available, then create a virtual environment
+and install the Python dependencies:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+```
