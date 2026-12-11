@@ -1,4 +1,5 @@
 
+import argparse
 import subprocess
 import numpy as np
 from pathlib import Path
@@ -10,11 +11,11 @@ OUTPUT_PATH = INPUT_DIR / "video_sync.mov"
 VIDEO_DELAY_SECONDS = 0.2
 
 
-def extract_audio(file_path):
+def extract_audio(file_path, ffmpeg_path):
     """Extract the first 60 seconds of audio as a mono signal."""
 
     command = [
-        "ffmpeg",
+        ffmpeg_path,
         "-v", "error",
         "-i", str(file_path),
         "-t", "10",
@@ -37,11 +38,11 @@ def extract_audio(file_path):
     ).copy()
 
 
-def find_offset(video_path, audio_path):
+def find_offset(video_path, audio_path, ffmpeg_path):
     """Find the time offset between the video audio and WAV."""
 
-    video_signal = extract_audio(video_path)
-    audio_signal = extract_audio(audio_path)
+    video_signal = extract_audio(video_path, ffmpeg_path)
+    audio_signal = extract_audio(audio_path, ffmpeg_path)
 
     if len(video_signal) < 1000 or len(audio_signal) < 1000:
         raise ValueError("Audio signal is too short or missing.")
@@ -77,10 +78,10 @@ def find_offset(video_path, audio_path):
     return float(offset)
 
 
-def synchronize(video_path, audio_path, output_path):
+def synchronize(video_path, audio_path, output_path, ffmpeg_path):
     """Synchronize the WAV with the video and export the result."""
 
-    offset = find_offset(video_path, audio_path)
+    offset = find_offset(video_path, audio_path, ffmpeg_path)
 
     print(f"Detected offset: {offset:+.4f} seconds")
 
@@ -100,7 +101,7 @@ def synchronize(video_path, audio_path, output_path):
         audio_filter = "anull"
 
     command = [
-        "ffmpeg",
+        ffmpeg_path,
         "-y",
         "-itsoffset", str(VIDEO_DELAY_SECONDS),
         "-i", str(video_path),
@@ -124,6 +125,11 @@ def synchronize(video_path, audio_path, output_path):
 def main():
     """Synchronize the only MOV/WAV pair in the input directory."""
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ffmpeg_path", help="Path to the ffmpeg executable")
+    args = parser.parse_args()
+
+    print(f"Input directory: {INPUT_DIR}")
     if not INPUT_DIR.is_dir():
         raise FileNotFoundError(f"Input directory not found: {INPUT_DIR}")
 
@@ -143,7 +149,7 @@ def main():
             f"found {len(video_files)} .mov and {len(audio_files)} .wav."
         )
 
-    synchronize(video_files[0], audio_files[0], OUTPUT_PATH)
+    synchronize(video_files[0], audio_files[0], OUTPUT_PATH, args.ffmpeg_path)
 
 
 if __name__ == "__main__":
