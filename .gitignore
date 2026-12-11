@@ -2,5 +2,7 @@ tmp/*
 
 venv/*
 
-input/*
+media/*
 !input/.gitkeep
+
+.DS_Store
