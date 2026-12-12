@@ -15,16 +15,16 @@ media/
 └── external_audio.wav
 ```
 
-The script uses the `media/` directory next to `synch_audio_video.py` by
+The script uses the `media/` directory next to `sync_audio_video.py` by
 default. To use a different directory, change `INPUT_DIR` near the top of
-`synch_audio_video.py`.
+`sync_audio_video.py`.
 
 ## Run
 
 Call the bash script
 
 ```bash
-synch_audio_video.sh
+sync_audio_video.sh
 ```
 
 Il loads the virtual environement et launches the python script.

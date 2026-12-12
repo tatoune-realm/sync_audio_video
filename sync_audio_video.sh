@@ -1,6 +1,6 @@
 #!/bin/bash
 
-exec > logs/synch_audio_video.log 2>&1
+exec > logs/sync_audio_video.log 2>&1
 
 # Virtual environment activation
 source venv/bin/activate
@@ -17,7 +17,7 @@ echo $(date -f"%Y-%m-%d %H:%M:%S")
 
 echo "Using ffmpeg: $FFMPEG_PATH"
 
-echo "python3  synch_audio_video.py $FFMPEG_PATH"
-python3 synch_audio_video.py "$FFMPEG_PATH"
+echo "python3  sync_audio_video.py $FFMPEG_PATH"
+python3 sync_audio_video.py "$FFMPEG_PATH"
 
 echo "END"
