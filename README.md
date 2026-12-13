@@ -42,6 +42,7 @@ directory is missing or does not contain exactly one source MOV and one WAV.
 
 - Python 3
 - FFmpeg available on your `PATH`
+    if not it musht be defined on sync_audio_video.sh script
 - The Python packages listed in `requirements.txt`
 
 ## Setup
