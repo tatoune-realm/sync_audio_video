@@ -3,7 +3,7 @@ tmp/*
 venv/*
 
 media/*
-!input/.gitkeep
+!media/.gitkeep
 
 .DS_Store
 
